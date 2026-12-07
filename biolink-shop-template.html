@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5eb">
+  <meta name="description" content="A little corner of the internet — shop, updates, and all the important links in one place.">
+  <title>Shop Name — Links</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --paper: #f8f5eb;
+      --paper-deep: #f0ecdf;
+      --ink: #302c29;
+      --muted: #77706a;
+      --pink: #efc2c0;
+      --pink-light: #f5d4d0;
+      --pink-deep: #dfaaa6;
+      --peach: #e6c5b3;
+      --line: #514943;
+      --shadow: 5px 6px 0 rgba(48, 44, 41, .92);
+      --page-width: 510px;
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.92) 0 16%, transparent 56%),
+        linear-gradient(135deg, #fbf9f0, #f2efe4);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before, body::after {
+      content: "LINK IN BIO";
+      position: fixed;
+      z-index: -1;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: rgba(211, 207, 189, .16);
+      font: 800 clamp(90px, 15vw, 210px)/.85 'Space Grotesk', sans-serif;
+      letter-spacing: -.09em;
+      pointer-events: none;
+    }
+    body::before { top: 2vh; }
+    body::after { bottom: 3vh; }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 42px 18px 64px;
+      position: relative;
+      isolation: isolate;
+    }
+    .stage::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: min(82vw, 850px);
+      height: min(82vw, 850px);
+      border-radius: 50%;
+      background: rgba(255,255,255,.42);
+      filter: blur(1px);
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .page {
+      width: min(100%, var(--page-width));
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(75, 67, 56, .12), 0 0 0 5px rgba(255,255,255,.34);
+      position: relative;
+    }
+
+    /* Top profile area */
+    .hero {
+      min-height: 330px;
+      padding: 40px 34px 30px;
+      text-align: center;
+      position: relative;
+      background-color: #f8f2e8;
+      background-image:
+        linear-gradient(rgba(204, 190, 174, .42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 190, 174, .42) 1px, transparent 1px);
+      background-size: 42px 42px;
+      background-position: center top;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 60%, rgba(255,255,255,.16));
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .brand-lockup {
+      min-height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0 auto 16px;
+    }
+    .cloud {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      min-width: 154px;
+      min-height: 66px;
+      padding: 12px 24px;
+      border: 2px solid var(--line);
+      border-radius: 42px;
+      background: #f0d7d0;
+      box-shadow: 3px 5px 0 var(--line);
+      font: 800 21px/1 'Space Grotesk', sans-serif;
+      letter-spacing: .015em;
+      text-transform: uppercase;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      background: inherit;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+    }
+    .cloud::before { width: 39px; height: 39px; left: 17px; top: -13px; border-bottom: 0; }
+    .cloud::after { width: 48px; height: 48px; right: 17px; top: -15px; border-bottom: 0; }
+    .cloud.shop { transform: translate(-23px, -20px) rotate(-7deg); }
+    .cloud.name { transform: translate(44px, 24px) rotate(5deg); background: #f1c9c5; }
+    .spark {
+      position: absolute;
+      font: 700 25px 'Space Grotesk', sans-serif;
+      color: #4b433d;
+    }
+    .spark.one { top: 16px; right: 27%; }
+    .spark.two { top: 80px; left: 27%; }
+    .tagline {
+      max-width: 330px;
+      margin: 0 auto 20px;
+      color: #74675f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .top-links {
+      width: min(100%, 290px);
+      display: grid;
+      gap: 14px;
+      margin: 0 auto;
+    }
+    .pill-link {
+      min-height: 39px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border: 1.8px solid var(--line);
+      border-radius: 999px;
+      background: #f2d5d0;
+      box-shadow: 3px 4px 0 var(--line);
+      color: #39312e;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .pill-link:nth-child(2) { background: #f0c5c3; }
+    .pill-link:nth-child(3) { background: #e9cfc3; }
+    .pill-link:hover, .pill-link:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 2px 0 var(--line);
+      outline: none;
+    }
+
+    /* Newsletter strip */
+    .newsletter {
+      min-height: 205px;
+      padding: 30px 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 18px;
+      background: #efc3c1;
+    }
+    .newsletter-copy { position: relative; padding-top: 8px; }
+    .eyebrow-arc {
+      display: block;
+      margin: 0 0 5px 17px;
+      color: #51433f;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      transform: rotate(-12deg);
+      transform-origin: left center;
+    }
+    .newsletter h2 {
+      margin: 0 0 17px;
+      font: 800 28px/.91 'Space Grotesk', sans-serif;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .subscribe-button {
+      min-width: 136px;
+      min-height: 34px;
+      padding: 7px 18px;
+      border: 1.8px solid var(--line);
+      border-radius: 99px;
+      background: #fbf6e9;
+      box-shadow: 3px 4px 0 var(--line);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .subscribe-button:hover { transform: translate(2px,2px); box-shadow: 1px 2px 0 var(--line); }
+    .newsletter-side { text-align: center; }
+    .envelope {
+      width: 91px;
+      height: 65px;
+      margin: 0 auto 17px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1.5px solid rgba(75, 63, 57, .65);
+      background: rgba(255,255,255,.13);
+    }
+    .envelope::before, .envelope::after {
+      content: "";
+      position: absolute;
+      width: 63px;
+      height: 63px;
+      top: -1px;
+      border-top: 1.5px solid rgba(75,63,57,.55);
+    }
+    .envelope::before { left: 0; transform: rotate(36deg); transform-origin: top left; }
+    .envelope::after { right: 0; transform: rotate(-36deg); transform-origin: top right; }
+    .heart {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      z-index: 1;
+      transform: rotate(-45deg);
+      background: #fbf5e9;
+      border: 1px solid #76665d;
+      margin-top: 4px;
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      border: 1px solid #76665d;
+      border-radius: 50%;
+      background: #fbf5e9;
+    }
+    .heart::before { top: -10px; left: -1px; }
+    .heart::after { left: 9px; top: 0; }
+    .newsletter-side p {
+      max-width: 190px;
+      margin: 0 auto;
+      color: #68544e;
+      font-size: 9px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    /* Discount panel */
+    .offer-wrap { padding: 25px 17px 24px; background: #f8f5eb; }
+    .offer-tab {
+      width: 43%;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0;
+      border: 1.7px solid var(--line);
+      border-bottom: 0;
+      border-radius: 5px 5px 0 0;
+      background: #f8f5eb;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .offer-card {
+      min-height: 151px;
+      padding: 23px 18px 18px;
+      border: 1.8px solid var(--line);
+      background: #fbf8ef;
+      box-shadow: 7px 8px 0 var(--line);
+      position: relative;
+      text-align: center;
+    }
+    .offer-card h2 {
+      margin: 0 0 7px;
+      font: 800 clamp(24px, 5vw, 31px)/1 'Space Grotesk', sans-serif;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .offer-card p {
+      margin: 0 0 15px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .offer-card p strong { font-weight: 800; }
+    .shop-now {
+      min-width: 135px;
+      min-height: 32px;
+      padding: 7px 18px;
+      border: 1.7px solid var(--line);
+      border-radius: 99px;
+      background: #f1c5c2;
+      box-shadow: 3px 4px 0 var(--line);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .shop-now:hover { transform: translate(2px,2px); box-shadow: 1px 2px 0 var(--line); }
+    .paperclip {
+      position: absolute;
+      right: 28px;
+      top: 14px;
+      width: 20px;
+      height: 65px;
+      border: 3px solid #39332f;
+      border-radius: 12px;
+      border-top-color: transparent;
+      transform: rotate(2deg);
+    }
+    .paperclip::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 42px;
+      left: 2px;
+      top: 1px;
+      border: 2px solid #39332f;
+      border-radius: 9px;
+      border-top-color: transparent;
+    }
+    .paperclip::after {
+      content: "";
+      position: absolute;
+      width: 29px;
+      height: 29px;
+      top: -13px;
+      left: -9px;
+      border-radius: 50% 50% 45% 45%;
+      background: #f0c3c4;
+      opacity: .92;
+      clip-path: polygon(50% 100%, 7% 53%, 5% 28%, 19% 8%, 39% 9%, 50% 26%, 62% 8%, 84% 8%, 98% 29%, 91% 54%);
+    }
+
+    /* Link list */
+    .link-section {
+      padding: 24px 34px 30px;
+      background-color: #f8f5eb;
+      background-image:
+        linear-gradient(45deg, #f0d1cb 25%, transparent 25%, transparent 75%, #f0d1cb 75%),
+        linear-gradient(45deg, #f0d1cb 25%, transparent 25%, transparent 75%, #f0d1cb 75%);
+      background-position: 0 0, 42px 42px;
+      background-size: 84px 84px;
+      background-color: #fbf8ef;
+    }
+    .link-stack { display: grid; gap: 16px; }
+    .wide-link {
+      min-height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1.8px solid var(--line);
+      border-radius: 999px;
+      background: #fbf8ef;
+      box-shadow: 4px 5px 0 var(--line);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .wide-link:hover, .wide-link:focus-visible {
+      transform: translate(2px,2px);
+      box-shadow: 1px 2px 0 var(--line);
+      outline: none;
+    }
+    .wide-link .link-arrow { margin-left: 10px; opacity: 0; transition: opacity .18s, transform .18s; transform: translateX(-4px); }
+    .wide-link:hover .link-arrow { opacity: 1; transform: translateX(0); }
+
+    /* Social footer */
+    .social-footer {
+      padding: 20px 24px 24px;
+      background: #e5c2b0;
+      text-align: center;
+    }
+    .social-footer h2 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .social-link {
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      color: #4b403b;
+      opacity: .94;
+      transition: transform .18s, opacity .18s;
+    }
+    .social-link:hover { transform: translateY(-3px); opacity: .65; }
+    .social-link svg { width: 21px; height: 21px; fill: currentColor; }
+    .social-link svg.stroke { fill: none; stroke: currentColor; stroke-width: 1.9; }
+    .footer-note {
+      margin: 18px 0 0;
+      color: rgba(57,48,43,.62);
+      font-size: 9px;
+      letter-spacing: .06em;
+    }
+
+    /* Newsletter dialog and feedback */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(42, 37, 33, .42);
+      backdrop-filter: blur(5px);
+    }
+    .modal-backdrop.is-open { display: grid; }
+    .modal {
+      width: min(100%, 390px);
+      padding: 28px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      box-shadow: 7px 8px 0 var(--line);
+      position: relative;
+      animation: pop-in .22s ease both;
+    }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 23px;
+    }
+    .modal h2 {
+      margin: 0 0 8px;
+      font: 800 25px/1 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+    }
+    .modal p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .email-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 3px;
+      outline: none;
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .email-input:focus { box-shadow: 3px 3px 0 var(--pink); }
+    .modal-submit {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--pink);
+      box-shadow: 3px 4px 0 var(--line);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .toast {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 15px);
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      background: #fbf8ef;
+      box-shadow: 3px 4px 0 var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      width: max-content;
+      max-width: calc(100% - 32px);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 600px) {
+      body { background: var(--paper); }
+      body::before, body::after, .stage::before { display: none; }
+      .stage { min-height: 100svh; padding: 0; }
+      .page {
+        width: 100%;
+        max-width: 520px;
+        min-height: 100svh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .hero { min-height: 330px; padding: 38px 25px 28px; }
+      .newsletter { padding: 28px 25px; }
+      .link-section { padding-left: 26px; padding-right: 26px; }
+    }
+    @media (max-width: 370px) {
+      .hero { padding-left: 18px; padding-right: 18px; }
+      .cloud { min-width: 137px; min-height: 59px; font-size: 18px; }
+      .newsletter { grid-template-columns: 1fr .9fr; gap: 10px; padding: 25px 18px; }
+      .newsletter h2 { font-size: 25px; }
+      .newsletter-side p { font-size: 8px; }
+      .link-section { padding-left: 20px; padding-right: 20px; }
+      .socials { gap: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <article class="page" aria-label="Shop Name link in bio">
+      <header class="hero">
+        <div class="hero-content">
+          <div class="brand-lockup" aria-label="Shop Name">
+            <span class="spark one" aria-hidden="true">✳</span>
+            <span class="spark two" aria-hidden="true">✳</span>
+            <span class="cloud shop">Shop</span>
+            <span class="cloud name">Name</span>
+          </div>
+          <p class="tagline">A little place for all your favourites</p>
+          <nav class="top-links" aria-label="Featured links">
+            <a class="pill-link" href="https://example.com" target="_blank" rel="noopener">Your website</a>
+            <a class="pill-link" href="https://instagram.com" target="_blank" rel="noopener">Our latest collection</a>
+            <a class="pill-link" href="https://wa.me/" target="_blank" rel="noopener">Get in touch</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <div class="newsletter-copy">
+          <span class="eyebrow-arc">JOIN OUR WEEKLY</span>
+          <h2 id="newsletter-title">News<br>Letter</h2>
+          <button class="subscribe-button" id="openNewsletter" type="button">Subscribe</button>
+        </div>
+        <div class="newsletter-side">
+          <div class="envelope" aria-hidden="true"><span class="heart"></span></div>
+          <p>Join the mailing list for exclusive business tips, insights, and updates to help you grow and succeed.</p>
+        </div>
+      </section>
+
+      <section class="offer-wrap" aria-label="Special discount">
+        <div class="offer-tab">Discount</div>
+        <div class="offer-card">
+          <span class="paperclip" aria-hidden="true"></span>
+          <h2>Get 20% Off</h2>
+          <p>Use the code: <strong id="discountCode">DISCOUNT20</strong></p>
+          <button class="shop-now" id="copyCode" type="button">Shop now</button>
+        </div>
+      </section>
+
+      <nav class="link-section" aria-label="More links">
+        <div class="link-stack">
+          <a class="wide-link" href="https://example.com" target="_blank" rel="noopener">Shop all products <span class="link-arrow" aria-hidden="true">↗</span></a>
+          <a class="wide-link" href="https://example.com" target="_blank" rel="noopener">Our story <span class="link-arrow" aria-hidden="true">↗</span></a>
+          <a class="wide-link" href="https://example.com" target="_blank" rel="noopener">Customer reviews <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+
+      <footer class="social-footer">
+        <h2>Follow us on socials</h2>
+        <div class="socials">
+          <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5H17V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.4z"/></svg>
+          </a>
+          <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-link" href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H22l-6.8 7.8L23.2 21h-6.3L12 14.7 6.5 21H3.3l7.3-8.4L2.8 3h6.5l4.5 5.9L18.9 3zm-1.1 16h1.7L8.3 4.9H6.5L17.8 19z"/></svg>
+          </a>
+          <a class="social-link" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.2a7.1 7.1 0 0 1-4.4-1.5v7.1a6.1 6.1 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 2 2.7V2.5h3.3c.2 2 1.8 3.7 4.4 3.9v1.8z"/></svg>
+          </a>
+          <a class="social-link" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.2 7a3 3 0 0 0-2.1-2.1C19.2 4.4 12 4.4 12 4.4s-7.2 0-9.1.5A3 3 0 0 0 .8 7 31 31 0 0 0 .3 12a31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 9.1.5 9.1.5s7.2 0 9.1-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5zM9.6 15.5v-7l6 3.5-6 3.5z"/></svg>
+          </a>
+          <a class="social-link" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 2C6.5 2 3.5 6 3.5 9.4c0 2 .8 3.8 2.5 4.5.3.1.6 0 .7-.4l.2-.9c.1-.3.1-.5-.2-.8-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.9 6-5.9 3.3 0 5.1 2 5.1 4.7 0 3.5-1.5 6.5-3.8 6.5-1.3 0-2.2-1.1-1.9-2.4.4-1.6 1.1-3.4 1.1-4.6 0-1.1-.6-2-1.8-2-1.4 0-2.5 1.5-2.5 3.5 0 1.3.4 2.2.4 2.2l-1.6 6.7c-.5 2-.1 4.4 0 4.6.1.1.2.2.4.1.2-.1 1.8-2.2 2.4-4.2.2-.6.9-3.7.9-3.7.5.9 1.8 1.6 3.2 1.6 4.2 0 7-3.8 7-8.8C20.8 5.6 17.4 2 12.1 2z"/></svg>
+          </a>
+          <a class="social-link" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.2a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 9.7h3.4V21H3.5V9.7zm5.5 0h3.2v1.5h.1c.4-.8 1.5-1.8 3.2-1.8 3.4 0 4 2.2 4 5.1V21h-3.4v-5.8c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3V21H9V9.7z"/></svg>
+          </a>
+        </div>
+        <p class="footer-note">MADE WITH CARE · © <span id="year"></span> SHOP NAME</p>
+      </footer>
+    </article>
+  </main>
+
+  <div class="modal-backdrop" id="newsletterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="newsletterForm">
+      <button class="modal-close" type="button" id="closeNewsletter" aria-label="Close dialog">×</button>
+      <h2 id="modalTitle">Stay in the loop</h2>
+      <p>Get new drops, little updates, and special offers straight to your inbox.</p>
+      <label for="emailAddress" class="sr-only">Email address</label>
+      <input class="email-input" id="emailAddress" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+      <button class="modal-submit" type="submit">Join the list</button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const modal = $('#newsletterModal');
+      const emailInput = $('#emailAddress');
+      const toast = $('#toast');
+      let toastTimer;
+
+      $('#year').textContent = new Date().getFullYear();
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function openModal() {
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => emailInput.focus(), 80);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        $('#openNewsletter').focus();
+      }
+
+      $('#openNewsletter').addEventListener('click', openModal);
+      $('#closeNewsletter').addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      $('#newsletterForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!emailInput.checkValidity()) {
+          emailInput.reportValidity();
+          return;
+        }
+        // Demo front-end interaction. Connect this handler to your mailing-list API.
+        showToast('Thanks for subscribing. See you in your inbox!');
+        event.currentTarget.reset();
+        closeModal();
+      });
+
+      $('#copyCode').addEventListener('click', async () => {
+        const code = $('#discountCode').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast('Discount code copied: ' + code);
+        } catch (error) {
+          const helper = document.createElement('textarea');
+          helper.value = code;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+          showToast('Discount code copied: ' + code);
+        }
+      });
+
+      // Replace demo destinations and labels in the HTML with your own links.
+      // Keep external links using target="_blank" and rel="noopener".
+    })();
+  </script>
+</body>
+</html>
